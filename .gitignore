@@ -1,0 +1,18 @@
+# Python & virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Raw datasets & cloned third-party benchmark repo
+data/raw/
+
+# Large model checkpoints (>100 MB GitHub limit)
+results/models/
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

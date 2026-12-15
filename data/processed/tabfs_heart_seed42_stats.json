@@ -1,0 +1,95 @@
+{
+  "numerical_cols": [
+    "Age",
+    "RestingBP",
+    "Cholesterol",
+    "FastingBS",
+    "MaxHR",
+    "Oldpeak"
+  ],
+  "categorical_cols": [
+    "Sex",
+    "ChestPainType",
+    "RestingECG",
+    "ExerciseAngina",
+    "ST_Slope"
+  ],
+  "all_cols": [
+    "Age",
+    "Sex",
+    "ChestPainType",
+    "RestingBP",
+    "Cholesterol",
+    "FastingBS",
+    "RestingECG",
+    "MaxHR",
+    "ExerciseAngina",
+    "Oldpeak",
+    "ST_Slope"
+  ],
+  "num_means": {
+    "Age": 53.79818181818182,
+    "RestingBP": 132.3618181818182,
+    "Cholesterol": 199.17636363636365,
+    "FastingBS": 0.22181818181818183,
+    "MaxHR": 135.43636363636364,
+    "Oldpeak": 0.8823636363636363
+  },
+  "num_stds": {
+    "Age": 9.36983537080738,
+    "RestingBP": 18.26088707303714,
+    "Cholesterol": 104.75220885262578,
+    "FastingBS": 0.4154694646217191,
+    "MaxHR": 25.68024613048547,
+    "Oldpeak": 1.059553016626031
+  },
+  "num_medians": {
+    "Age": 55.0,
+    "RestingBP": 130.0,
+    "Cholesterol": 223.0,
+    "FastingBS": 0.0,
+    "MaxHR": 137.0,
+    "Oldpeak": 0.7
+  },
+  "num_iqrs": {
+    "Age": 12.0,
+    "RestingBP": 20.0,
+    "Cholesterol": 88.25,
+    "FastingBS": 0.4154694646217191,
+    "MaxHR": 37.0,
+    "Oldpeak": 1.5
+  },
+  "cat_probs": {
+    "Sex": {
+      "F": 0.20363636363636364,
+      "M": 0.7963636363636364
+    },
+    "ChestPainType": {
+      "Asymptomatic": 0.5454545454545454,
+      "Atypical Angina": 0.18181818181818182,
+      "Non-Anginal Pain": 0.21272727272727274,
+      "Typical Angina": 0.06
+    },
+    "RestingECG": {
+      "LVH": 0.19636363636363635,
+      "Normal": 0.6127272727272727,
+      "ST": 0.19090909090909092
+    },
+    "ExerciseAngina": {
+      "N": 0.5763636363636364,
+      "Y": 0.42363636363636364
+    },
+    "ST_Slope": {
+      "Down": 0.06545454545454546,
+      "Flat": 0.5181818181818182,
+      "Up": 0.4163636363636364
+    }
+  },
+  "cat_modes": {
+    "Sex": "M",
+    "ChestPainType": "Asymptomatic",
+    "RestingECG": "Normal",
+    "ExerciseAngina": "N",
+    "ST_Slope": "Flat"
+  }
+}

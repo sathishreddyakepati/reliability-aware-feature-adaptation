@@ -1,0 +1,65 @@
+{
+  "numerical_cols": [
+    "date",
+    "day",
+    "period",
+    "nswprice",
+    "nswdemand",
+    "vicprice",
+    "vicdemand",
+    "transfer"
+  ],
+  "categorical_cols": [],
+  "all_cols": [
+    "date",
+    "day",
+    "period",
+    "nswprice",
+    "nswdemand",
+    "vicprice",
+    "vicdemand",
+    "transfer"
+  ],
+  "num_means": {
+    "date": 0.4994601785044323,
+    "day": 3.9913193805863094,
+    "period": 0.5003736945598999,
+    "nswprice": 0.057842714790157054,
+    "nswdemand": 0.4254493297164086,
+    "vicprice": 0.0034325977857064035,
+    "vicdemand": 0.42249308802000957,
+    "transfer": 0.5010614368264245
+  },
+  "num_stds": {
+    "date": 0.3407459303553603,
+    "day": 1.9969627080025785,
+    "period": 0.2942727839718004,
+    "nswprice": 0.038926936144570955,
+    "nswdemand": 0.1630370788464087,
+    "vicprice": 0.008922566370814261,
+    "vicdemand": 0.12146411694741827,
+    "transfer": 0.15424338755993006
+  },
+  "num_medians": {
+    "date": 0.456396,
+    "day": 4.0,
+    "period": 0.510638,
+    "nswprice": 0.048667,
+    "nswdemand": 0.443916,
+    "vicprice": 0.003467,
+    "vicdemand": 0.422915,
+    "transfer": 0.414912
+  },
+  "num_iqrs": {
+    "date": 0.848635,
+    "day": 4.0,
+    "period": 0.489362,
+    "nswprice": 0.03948,
+    "nswdemand": 0.22604849999999999,
+    "vicprice": 0.0011940000000000002,
+    "vicdemand": 0.09839500000000001,
+    "transfer": 0.192544
+  },
+  "cat_probs": {},
+  "cat_modes": {}
+}

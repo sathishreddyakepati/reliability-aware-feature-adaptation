@@ -1,0 +1,147 @@
+{
+  "numerical_cols": [
+    "age",
+    "balance",
+    "day_of_week",
+    "duration",
+    "campaign",
+    "pdays",
+    "previous"
+  ],
+  "categorical_cols": [
+    "job",
+    "marital",
+    "education",
+    "default",
+    "housing",
+    "loan",
+    "contact",
+    "month",
+    "poutcome"
+  ],
+  "all_cols": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "balance",
+    "housing",
+    "loan",
+    "contact",
+    "day_of_week",
+    "month",
+    "duration",
+    "campaign",
+    "pdays",
+    "previous",
+    "poutcome"
+  ],
+  "num_means": {
+    "age": 40.91495244414953,
+    "balance": 1349.8674334586744,
+    "day_of_week": 15.835139718351398,
+    "duration": 258.1038487060385,
+    "campaign": 2.7646169726461696,
+    "pdays": 40.3346604733466,
+    "previous": 0.5778588807785888
+  },
+  "num_stds": {
+    "age": 10.563917718549297,
+    "balance": 2980.725314940895,
+    "day_of_week": 8.304228637110654,
+    "duration": 256.4832132248771,
+    "campaign": 3.107988338553366,
+    "pdays": 100.37600840804603,
+    "previous": 2.4915773627010074
+  },
+  "num_medians": {
+    "age": 39.0,
+    "balance": 452.0,
+    "day_of_week": 16.0,
+    "duration": 180.0,
+    "campaign": 2.0,
+    "pdays": -1.0,
+    "previous": 0.0
+  },
+  "num_iqrs": {
+    "age": 15.0,
+    "balance": 1341.0,
+    "day_of_week": 13.0,
+    "duration": 216.0,
+    "campaign": 2.0,
+    "pdays": 100.37600840804603,
+    "previous": 2.4915773627010074
+  },
+  "cat_probs": {
+    "job": {
+      "admin.": 0.1153137211531372,
+      "blue-collar": 0.22377055223770553,
+      "entrepreneur": 0.0327361203273612,
+      "housemaid": 0.027759345277593453,
+      "management": 0.20740249207402492,
+      "retired": 0.048182555481825554,
+      "self-employed": 0.03590651035906511,
+      "services": 0.09135147091351471,
+      "student": 0.0209393202093932,
+      "technician": 0.16836245668362457,
+      "unemployed": 0.028275455282754554
+    },
+    "marital": {
+      "divorced": 0.11542431615424316,
+      "married": 0.6013787510137875,
+      "single": 0.28319693283196934
+    },
+    "education": {
+      "primary": 0.1522524515225245,
+      "secondary": 0.5571407505714076,
+      "tertiary": 0.29060679790606797
+    },
+    "default": {
+      "no": 0.981456904814569,
+      "yes": 0.01854309518543095
+    },
+    "housing": {
+      "no": 0.44665634446656344,
+      "yes": 0.5533436555334366
+    },
+    "loan": {
+      "no": 0.8394529233945293,
+      "yes": 0.16054707660547077
+    },
+    "contact": {
+      "cellular": 0.9369977143699771,
+      "telephone": 0.06300228563002286
+    },
+    "month": {
+      "apr": 0.06351839563518395,
+      "aug": 0.1395708913957089,
+      "dec": 0.005419155054191551,
+      "feb": 0.05706702057067021,
+      "jan": 0.03137211531372115,
+      "jul": 0.15169947651699475,
+      "jun": 0.1193688711936887,
+      "mar": 0.010322200103222,
+      "may": 0.30446803804468037,
+      "nov": 0.08711199587111997,
+      "oct": 0.017215955172159552,
+      "sep": 0.012865885128658851
+    },
+    "poutcome": {
+      "failure": 0.9257170242571703,
+      "other": 0.0411413404114134,
+      "success": 0.033141635331416355
+    }
+  },
+  "cat_modes": {
+    "job": "blue-collar",
+    "marital": "married",
+    "education": "secondary",
+    "default": "no",
+    "housing": "yes",
+    "loan": "no",
+    "contact": "cellular",
+    "month": "may",
+    "poutcome": "failure"
+  }
+}

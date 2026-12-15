@@ -1,0 +1,181 @@
+{
+  "numerical_cols": [
+    "duration",
+    "credit_amount",
+    "installment_commitment",
+    "residence_since",
+    "age",
+    "existing_credits",
+    "num_dependents"
+  ],
+  "categorical_cols": [
+    "checking_status",
+    "credit_history",
+    "purpose",
+    "savings_status",
+    "employment",
+    "personal_status",
+    "other_parties",
+    "property_magnitude",
+    "other_payment_plans",
+    "housing",
+    "job",
+    "own_telephone",
+    "foreign_worker"
+  ],
+  "all_cols": [
+    "checking_status",
+    "duration",
+    "credit_history",
+    "purpose",
+    "credit_amount",
+    "savings_status",
+    "employment",
+    "installment_commitment",
+    "personal_status",
+    "other_parties",
+    "residence_since",
+    "property_magnitude",
+    "age",
+    "other_payment_plans",
+    "housing",
+    "existing_credits",
+    "job",
+    "num_dependents",
+    "own_telephone",
+    "foreign_worker"
+  ],
+  "num_means": {
+    "duration": 21.391666666666666,
+    "credit_amount": 3407.085,
+    "installment_commitment": 2.966666666666667,
+    "residence_since": 2.8716666666666666,
+    "age": 36.055,
+    "existing_credits": 1.42,
+    "num_dependents": 1.1433333333333333
+  },
+  "num_stds": {
+    "duration": 12.544783665819919,
+    "credit_amount": 2957.9172950644966,
+    "installment_commitment": 1.1070481270277077,
+    "residence_since": 1.1143894691214957,
+    "age": 11.666846546232334,
+    "existing_credits": 0.5918333098657651,
+    "num_dependents": 0.3504124553849205
+  },
+  "num_medians": {
+    "duration": 18.0,
+    "credit_amount": 2347.0,
+    "installment_commitment": 3.0,
+    "residence_since": 3.0,
+    "age": 34.0,
+    "existing_credits": 1.0,
+    "num_dependents": 1.0
+  },
+  "num_iqrs": {
+    "duration": 12.0,
+    "credit_amount": 2764.25,
+    "installment_commitment": 2.0,
+    "residence_since": 2.0,
+    "age": 16.0,
+    "existing_credits": 1.0,
+    "num_dependents": 0.3504124553849205
+  },
+  "cat_probs": {
+    "checking_status": {
+      "0<=X<200": 0.25333333333333335,
+      "<0": 0.2783333333333333,
+      ">=200": 0.07333333333333333,
+      "nochecking": 0.395
+    },
+    "credit_history": {
+      "allpaid": 0.04833333333333333,
+      "critical/otherexistingcredit": 0.3016666666666667,
+      "delayedpreviously": 0.10166666666666667,
+      "existingpaid": 0.5133333333333333,
+      "nocredits/allpaid": 0.035
+    },
+    "purpose": {
+      "business": 0.1,
+      "domesticappliance": 0.015,
+      "education": 0.05333333333333334,
+      "furniture/equipment": 0.18833333333333332,
+      "newcar": 0.22833333333333333,
+      "other": 0.015,
+      "radio/tv": 0.27,
+      "repairs": 0.02,
+      "retraining": 0.008333333333333333,
+      "usedcar": 0.10166666666666667
+    },
+    "savings_status": {
+      "100<=X<500": 0.10166666666666667,
+      "500<=X<1000": 0.06833333333333333,
+      "<100": 0.6083333333333333,
+      ">=1000": 0.043333333333333335,
+      "noknownsavings": 0.17833333333333334
+    },
+    "employment": {
+      "1<=X<4": 0.3333333333333333,
+      "4<=X<7": 0.16666666666666666,
+      "<1": 0.17833333333333334,
+      ">=7": 0.24833333333333332,
+      "unemployed": 0.07333333333333333
+    },
+    "personal_status": {
+      "femalediv/dep/mar": 0.315,
+      "malediv/sep": 0.055,
+      "malemar/wid": 0.075,
+      "malesingle": 0.555
+    },
+    "other_parties": {
+      "coapplicant": 0.03166666666666667,
+      "guarantor": 0.035,
+      "none": 0.9333333333333333
+    },
+    "property_magnitude": {
+      "car": 0.3333333333333333,
+      "lifeinsurance": 0.23833333333333334,
+      "noknownproperty": 0.15666666666666668,
+      "realestate": 0.27166666666666667
+    },
+    "other_payment_plans": {
+      "bank": 0.12833333333333333,
+      "none": 0.8166666666666667,
+      "stores": 0.055
+    },
+    "housing": {
+      "forfree": 0.11666666666666667,
+      "own": 0.705,
+      "rent": 0.17833333333333334
+    },
+    "job": {
+      "highqualif/selfemp/mgmt": 0.15833333333333333,
+      "skilled": 0.6316666666666667,
+      "unemp/unskillednonres": 0.02666666666666667,
+      "unskilledresident": 0.18333333333333332
+    },
+    "own_telephone": {
+      "none": 0.5866666666666667,
+      "yes": 0.41333333333333333
+    },
+    "foreign_worker": {
+      "no": 0.03333333333333333,
+      "yes": 0.9666666666666667
+    }
+  },
+  "cat_modes": {
+    "checking_status": "nochecking",
+    "credit_history": "existingpaid",
+    "purpose": "radio/tv",
+    "savings_status": "<100",
+    "employment": "1<=X<4",
+    "personal_status": "malesingle",
+    "other_parties": "none",
+    "property_magnitude": "car",
+    "other_payment_plans": "none",
+    "housing": "own",
+    "job": "skilled",
+    "own_telephone": "none",
+    "foreign_worker": "yes"
+  }
+}

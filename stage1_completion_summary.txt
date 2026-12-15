@@ -1,0 +1,119 @@
+================================================================================
+RAFA (Reliability-Aware Feature Adaptation) - Stage 1 Implementation Summary
+================================================================================
+Project Directory : D:\SEMESTERs\Machine Learning Capstone\Project\FeatureShiftResearch
+Python Environment: D:\SEMESTERs\Machine Learning Capstone\Project\FeatureShiftResearch\.venv (Python 3.13.7)
+
+--------------------------------------------------------------------------------
+1. PROJECT STRUCTURE & CONFIGURATION CREATED
+--------------------------------------------------------------------------------
+- requirements.txt
+  Dependencies: numpy, pandas, scipy, scikit-learn, xgboost, lightgbm, torch,
+  ucimlrepo, POT, pyyaml, joblib, pytest.
+- configs/stage1_config.yaml
+  Defines 5 fixed seeds [42, 43, 44, 45, 46], dataset paths, 60/20/20 split
+  ratios, shift severities (mild, moderate, severe), base model hyperparameters,
+  and evaluation settings (15 ECE bins).
+- Package directories initialized with __init__.py:
+  preprocessing/, shift_generation/, models/, evaluation/
+
+--------------------------------------------------------------------------------
+2. DATA INGESTION & SOURCE-ONLY PREPROCESSING (preprocessing/)
+--------------------------------------------------------------------------------
+- Cloned TabFSBench repository into: data/raw/TabFSBench
+  (https://github.com/LAMDASZ-ML/TabFSBench)
+- preprocessing/data_loader.py
+  * load_tabfsbench_dataset(): Loads TabFSBench classification datasets
+    (tabfs_credit, tabfs_heart, tabfs_electricity, tabfs_eyemovements) and
+    applies stratified 60% Train / 20% Val / 20% Test splits.
+  * load_uci_dataset(): Downloads and caches Adult Income (UCI ID 2) and Bank
+    Marketing (UCI ID 222) into data/raw/uci/ and applies stratified 60/20/20
+    splits.
+- preprocessing/feature_encoder.py
+  * SourceOnlyPreprocessor & SourceReferenceStats:
+    Fits SimpleImputer, OrdinalEncoder (for trees), StandardScaler +
+    OneHotEncoder (for MLP) exclusively on X_train (zero validation/test leakage).
+    Saves fitted preprocessors and source reference statistics (num_means,
+    num_stds, num_medians, num_iqrs, cat_probs, cat_modes) to data/processed/.
+
+--------------------------------------------------------------------------------
+3. CONTROLLED COVARIATE SHIFT GENERATORS (shift_generation/)
+--------------------------------------------------------------------------------
+- shift_generation/numerical_shift.py
+  * inject_numerical_location_shift(): X'_j = X_j + delta * std_{s,j}
+    for delta in {0.5 (mild), 1.5 (moderate), 3.0 (severe)}.
+  * inject_numerical_scale_shift(): X'_j = mu_{s,j} + alpha * (X_j - mu_{s,j})
+    for alpha in {1.5 (mild), 2.5 (moderate), 4.0 (severe)}.
+  * compute_normalized_wasserstein() & diagnose_numerical_shifts():
+    Computes IQR-normalized 1D Wasserstein distance d_j.
+- shift_generation/categorical_shift.py
+  * inject_categorical_proportion_shift(): Mixes category frequencies toward the
+    minority category by factor lambda in {0.2 (mild), 0.5 (moderate), 0.8 (severe)}.
+  * compute_js_divergence() & diagnose_categorical_shifts():
+    Computes Jensen-Shannon divergence D_j in [0, 1].
+- shift_generation/multi_feature_shift.py
+  * inject_feature_masking(): Masks rows in selected columns with source median/mode
+    or NaN across mask_frac in {0.2, 0.5, 0.8}.
+  * inject_multi_feature_shift(): Applies simultaneous location, scale, and
+    categorical shifts across top-2 important + low-importance features.
+  * compute_all_shift_diagnostics(): Returns per-column d_j and D_j diagnostics.
+
+--------------------------------------------------------------------------------
+4. BASE CLASSIFIERS & EVALUATION METRICS (models/, evaluation/)
+--------------------------------------------------------------------------------
+- models/tree_models.py
+  * build_tree_models() & train_and_save_tree_model():
+    Trains RandomForest (n_estimators=300), XGBoost (n_estimators=300, lr=0.05,
+    max_depth=6), and LightGBM (n_estimators=300, lr=0.05, num_leaves=31).
+- models/mlp_model.py
+  * TabularMLP & MLPClassifierWrapper:
+    2-hidden-layer PyTorch MLP [256, 128] with BatchNorm1d, ReLU, Dropout(0.2),
+    AdamW (lr=1e-3, weight_decay=1e-4), and early stopping on X_val loss.
+- evaluation/metrics.py
+  * compute_ece(), compute_brier(), evaluate_frozen_model():
+    Evaluates Macro-F1, Balanced Accuracy, AUROC, AUPRC, Brier Score, 15-bin ECE,
+    inference latency (ms per 1,000 samples), and peak memory (MB).
+
+--------------------------------------------------------------------------------
+5. EXPERIMENTS, CHECKPOINTS & RESULTS (experiments/, results/)
+--------------------------------------------------------------------------------
+- experiments/run_stage1_baselines.py
+  Ran across 6 datasets x 5 seeds (42, 43, 44, 45, 46) x 4 models:
+  * Saved 120 frozen model checkpoints to results/models/.
+  * Saved per-seed metrics and shift diagnostics to results/logs/stage1_per_seed.csv.
+  * Saved 5-seed mean +/- std summary (360 rows) to results/tables/stage1_baselines.csv.
+
+Key Observed Baseline Degradation (5-Seed Mean, Clean vs. Severe Multi-Feature Shift):
+- bank_marketing:
+  * XGBoost : Macro-F1 0.7364 -> 0.1852 (Delta-F1 = 0.5512, ECE 0.0143 -> 0.6097)
+  * LightGBM: Macro-F1 0.7403 -> 0.1752 (Delta-F1 = 0.5651, ECE 0.0112 -> 0.6472)
+  * MLP     : Macro-F1 0.7508 -> 0.1106 (Delta-F1 = 0.6401, ECE 0.0103 -> 0.7789)
+- tabfs_electricity:
+  * LightGBM: Macro-F1 0.8875 -> 0.2980 (Delta-F1 = 0.5894, ECE 0.0419 -> 0.5663)
+  * XGBoost : Macro-F1 0.8790 -> 0.2980 (Delta-F1 = 0.5810, ECE 0.0407 -> 0.5616)
+- tabfs_heart:
+  * LightGBM: Macro-F1 0.8572 -> 0.4548 (Delta-F1 = 0.4024, ECE 0.1113 -> 0.3122)
+- tabfs_eyemovements (4-class):
+  * LightGBM: Macro-F1 0.7025 -> 0.4134 (Delta-F1 = 0.2891, ECE 0.0272 -> 0.2730)
+- adult_income:
+  * LightGBM: Macro-F1 0.8145 -> 0.6441 (Delta-F1 = 0.1704, ECE 0.0114 -> 0.1289)
+- tabfs_credit:
+  * LightGBM: Macro-F1 0.7014 -> 0.4539 (Delta-F1 = 0.2475, ECE 0.1543 -> 0.3081)
+
+--------------------------------------------------------------------------------
+6. UNIT TESTS & D-DRIVE ENVIRONMENT CLEANUP
+--------------------------------------------------------------------------------
+- tests/test_stage1_pipeline.py
+  3 unit tests covering source-only preprocessing (no test leakage),
+  numerical/categorical shift diagnostics, and end-to-end model evaluation.
+- Storage / Environment Migration to D: Drive:
+  * Purged 346.2 MB from pip cache on C: (C:\Users\chari\AppData\Local\pip\cache).
+  * Created isolated virtual environment on D: at .venv\ and installed all
+    requirements.txt packages using --no-cache-dir.
+  * Uninstalled duplicate packages (torch, sympy, xgboost, lightgbm, POT,
+    ucimlrepo) from global Python on C:, freeing ~0.91 GB on C: (17.96 GB ->
+    18.87 GB free).
+  * Verified all 3 unit tests pass inside .venv:
+    .\.venv\Scripts\python.exe -m pytest tests/test_stage1_pipeline.py -v
+    (3 passed).
+================================================================================

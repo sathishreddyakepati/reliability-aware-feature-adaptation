@@ -1,0 +1,95 @@
+{
+  "numerical_cols": [
+    "Age",
+    "RestingBP",
+    "Cholesterol",
+    "FastingBS",
+    "MaxHR",
+    "Oldpeak"
+  ],
+  "categorical_cols": [
+    "Sex",
+    "ChestPainType",
+    "RestingECG",
+    "ExerciseAngina",
+    "ST_Slope"
+  ],
+  "all_cols": [
+    "Age",
+    "Sex",
+    "ChestPainType",
+    "RestingBP",
+    "Cholesterol",
+    "FastingBS",
+    "RestingECG",
+    "MaxHR",
+    "ExerciseAngina",
+    "Oldpeak",
+    "ST_Slope"
+  ],
+  "num_means": {
+    "Age": 53.556363636363635,
+    "RestingBP": 132.79454545454544,
+    "Cholesterol": 203.77454545454546,
+    "FastingBS": 0.2309090909090909,
+    "MaxHR": 136.95272727272726,
+    "Oldpeak": 0.9061818181818182
+  },
+  "num_stds": {
+    "Age": 9.304129359617475,
+    "RestingBP": 18.370222131401263,
+    "Cholesterol": 108.33589217745104,
+    "FastingBS": 0.4214143835284079,
+    "MaxHR": 25.257897807475832,
+    "Oldpeak": 1.0567867092087837
+  },
+  "num_medians": {
+    "Age": 54.0,
+    "RestingBP": 130.0,
+    "Cholesterol": 223.0,
+    "FastingBS": 0.0,
+    "MaxHR": 139.0,
+    "Oldpeak": 0.6
+  },
+  "num_iqrs": {
+    "Age": 13.0,
+    "RestingBP": 20.0,
+    "Cholesterol": 89.75,
+    "FastingBS": 0.4214143835284079,
+    "MaxHR": 35.0,
+    "Oldpeak": 1.5
+  },
+  "cat_probs": {
+    "Sex": {
+      "F": 0.22,
+      "M": 0.78
+    },
+    "ChestPainType": {
+      "Asymptomatic": 0.5472727272727272,
+      "Atypical Angina": 0.19272727272727272,
+      "Non-Anginal Pain": 0.21818181818181817,
+      "Typical Angina": 0.04181818181818182
+    },
+    "RestingECG": {
+      "LVH": 0.2,
+      "Normal": 0.62,
+      "ST": 0.18
+    },
+    "ExerciseAngina": {
+      "N": 0.5763636363636364,
+      "Y": 0.42363636363636364
+    },
+    "ST_Slope": {
+      "Down": 0.06727272727272728,
+      "Flat": 0.49636363636363634,
+      "Up": 0.43636363636363634
+    }
+  },
+  "cat_modes": {
+    "Sex": "M",
+    "ChestPainType": "Asymptomatic",
+    "RestingECG": "Normal",
+    "ExerciseAngina": "N",
+    "ST_Slope": "Flat"
+  }
+}
