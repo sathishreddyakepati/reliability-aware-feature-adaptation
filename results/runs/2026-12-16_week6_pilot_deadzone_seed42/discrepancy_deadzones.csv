@@ -1,0 +1,15 @@
+dataset,seed,feature,feature_type,val_clean_discrepancy,tau_j
+adult_income,42,age,numerical,0.0059842610608202024,0.02
+adult_income,42,workclass,categorical,9.590038990299809e-05,0.002
+adult_income,42,fnlwgt,numerical,0.022248783478404317,0.03337317521760648
+adult_income,42,education,categorical,0.0002982458700627948,0.002
+adult_income,42,education-num,numerical,0.012992352409034368,0.02
+adult_income,42,marital-status,categorical,0.00035028502185796345,0.002
+adult_income,42,occupation,categorical,0.00017024368877943997,0.002
+adult_income,42,relationship,categorical,0.00011495049139886461,0.002
+adult_income,42,race,categorical,7.834941880584395e-05,0.002
+adult_income,42,sex,categorical,7.070825491595434e-06,0.002
+adult_income,42,capital-gain,numerical,0.016286957032744742,0.024430435549117113
+adult_income,42,capital-loss,numerical,0.018080411578696786,0.027120617368045177
+adult_income,42,hours-per-week,numerical,0.043681934006616,0.065522901009924
+adult_income,42,native-country,categorical,0.0007788287858844687,0.002

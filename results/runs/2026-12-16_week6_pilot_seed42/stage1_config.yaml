@@ -1,0 +1,81 @@
+# Stage 1 Configuration: Benchmark Setup, Shift Generation & Unadapted Baselines
+project:
+  name: "RAFA: Reliability-Aware Feature Adaptation"
+  stage: 1
+  seeds: [42, 43, 44, 45, 46]
+
+paths:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  models_dir: "results/models"
+  tables_dir: "results/tables"
+  logs_dir: "results/logs"
+  tabfsbench_dir: "data/raw/TabFSBench"
+
+datasets:
+  uci:
+    adult_income:
+      uci_id: 2
+      name: "adult_income"
+      task: "binary"
+      train_ratio: 0.60
+      val_ratio: 0.20
+      test_ratio: 0.20
+    bank_marketing:
+      uci_id: 222
+      name: "bank_marketing"
+      task: "binary"
+      train_ratio: 0.60
+      val_ratio: 0.20
+      test_ratio: 0.20
+  tabfsbench:
+    enabled: true
+    repo_url: "https://github.com/LAMDASZ-ML/TabFSBench.git"
+
+shifts:
+  severities:
+    mild:
+      delta: 0.5       # numerical location: X' = X + delta * std_s
+      alpha: 1.5       # numerical scale:    X' = mu_s + alpha * (X - mu_s)
+      lambda: 0.2      # categorical mixing toward minority
+      mask_frac: 0.2   # feature masking fraction
+    moderate:
+      delta: 1.5
+      alpha: 2.5
+      lambda: 0.5
+      mask_frac: 0.5
+    severe:
+      delta: 3.0
+      alpha: 4.0
+      lambda: 0.8
+      mask_frac: 0.8
+
+models:
+  random_forest:
+    n_estimators: 300
+    max_depth: null
+    n_jobs: -1
+  xgboost:
+    n_estimators: 300
+    learning_rate: 0.05
+    max_depth: 6
+    eval_metric: "logloss"
+    n_jobs: -1
+  lightgbm:
+    n_estimators: 300
+    learning_rate: 0.05
+    num_leaves: 31
+    verbose: -1
+    n_jobs: -1
+  mlp:
+    hidden_dims: [256, 128]
+    dropout: 0.2
+    lr: 0.001
+    weight_decay: 0.0001
+    batch_size: 256
+    max_epochs: 100
+    patience: 10
+
+evaluation:
+  ece_bins: 15
+  positive_threshold: 0.5
