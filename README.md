@@ -13,64 +13,64 @@ Research codebase for **Reliability-Aware Feature Adaptation (RAFA)** under tabu
 1. **Per-Feature Distributional Discrepancy (Label-Free):**
    - **Numerical features** (IQR-normalized 1D Wasserstein distance, $\epsilon_{\text{num}} = 10^{-8}$):
 
-     $$
+     ```math
      d_j = \frac{W_1(x_{s,j}, x_{t,j})}{\mathrm{IQR}_s(X_j) + \epsilon_{\text{num}}}
-     $$
+     ```
 
    - **Categorical features** (base-2 squared Jensen-Shannon divergence in $[0, 1]$ with an `"__unknown__"` bucket for unseen target categories and $\epsilon_{\text{cat}} = 10^{-12}$ smoothing):
 
-     $$
+     ```math
      D_j = \mathrm{JSD}_2(p_{s,j} \parallel p_{t,j}) \in [0, 1]
-     $$
+     ```
 
 2. **Source-Only Discrepancy Deadzone ($\tau_j$) & Effective Discrepancy:**
    To suppress finite-sample noise on clean target batches without touching test data, a per-feature noise floor $\tau_j$ is calibrated strictly on clean `X_val` vs. `X_train` ($\tau_{\min} = 0.02$ for numerical features, $0.002$ for categorical features):
 
-   $$
+   ```math
    \tau_j = \max(\tau_{\min},\; 1.5 \cdot d_{j,\mathrm{val}}), \qquad d_j^{\mathrm{eff}} = \max(0,\; d_j - \tau_j)
-   $$
+   ```
 
 3. **Source-Validation Permutation Importance ($\tilde{I}_j$) & Perturbation Sensitivity ($\tilde{S}_j$):**
    Computed strictly on held-out labeled source validation data `(X_val, y_val)` by perturbing raw columns before model-specific encoding (keeping MLP one-hot blocks aligned 1-to-1 with the $d$ original features):
    - **Permutation Importance** ($n_{\text{repeats}} = 10$):
 
-     $$
+     ```math
      I_j = \mathbb{E}_r\left[\mathcal{L}\big(y_{\mathrm{val}}, P(X_{\mathrm{val}}^{\mathrm{perm},j})\big) - \mathcal{L}\big(y_{\mathrm{val}}, P(X_{\mathrm{val}})\big)\right], \qquad \tilde{I}_j = \frac{\max(I_j, 0)}{\sum_k \max(I_k, 0) + \epsilon}
-     $$
+     ```
 
    - **Perturbation Sensitivity** (symmetric $\pm \delta \sigma_{s,j}$ shifts for $\delta \in \{0.5, 1.5, 3.0\}$; categorical resampling toward $p_{s,j}$ for $\lambda \in \{0.2, 0.5, 0.8\}$):
 
-     $$
+     ```math
      \tilde{S}_j = \frac{\max(S_j, 0)}{\max_k \max(S_k, 0) + \epsilon} \in [0, 1]
-     $$
+     ```
 
 4. **Reliability Risk Score ($R_j$) & Gating ($g_j$):**
    - **Full Multiplicative Risk Score** (ablation modes: `shift_only` (`A1`), `shift_importance` (`A2`), `shift_sensitivity` (`A3`), and `additive` (`A4`)):
 
-     $$
+     ```math
      R_j = d_j^{\mathrm{eff}} \cdot \tilde{I}_j \cdot \tilde{S}_j
-     $$
+     ```
 
    - **Exponential Reliability Gate** (bounded in $[g_{\min}, 1.0]$, default $g_{\min} = 0.05$; `linear` and `sigmoid` shapes supported for `A5`), where $\eta > 0$ is calibrated strictly on synthetic source validation shifts so median shifted gates target $0.5$ while clean validation gates remain $> 0.95$:
 
-     $$
+     ```math
      g_j = g_{\min} + (1 - g_{\min}) \exp(-\eta R_j)
-     $$
+     ```
 
 5. **Selective Input-Space Feature Shrinkage:**
    - **Numerical** (after source median imputation, before `StandardScaler` for MLP):
 
-     $$
+     ```math
      x'_{ij} = \mu_{s,j} + g_j (x_{ij} - \mu_{s,j})
-     $$
+     ```
 
    - **Categorical:**
      - *Tree models:* keeps observed category with probability $g_j$, otherwise samples from $p_{s,j}$.
      - *MLP:* blends one-hot indicator vectors directly toward the source probability vector:
 
-       $$
+       ```math
        v'_{ij} = p_{s,j} + g_j (v_{ij} - p_{s,j})
-       $$
+       ```
 
 ---
 
