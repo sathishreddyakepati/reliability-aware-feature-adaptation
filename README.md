@@ -101,7 +101,7 @@ FeatureShiftResearch/
 
 ---
 
-## 3. Reproducibility & Current Progress (As of December 16, 2026)
+## 3. Reproducibility & Current Progress (As of December 19, 2026)
 
 - **5-Seed Protocol:** All experiments use fixed seeds `[42, 43, 44, 45, 46]` across 6 datasets: `adult_income`, `bank_marketing`, `tabfs_credit`, `tabfs_heart`, `tabfs_electricity`, and `tabfs_eyemovements` (3-class multiclass).
 - **Non-Overwriting Run Artifacts:** Every run writes to a dated folder under `results/runs/` alongside `stage1_config.yaml`, `pip_freeze.txt`, and `git_commit.txt`.
@@ -122,8 +122,10 @@ FeatureShiftResearch/
 ### Current Status
 - **Stage 1 (Weeks 1–4):** Completed across all 6 datasets × 4 models × 5 seeds (`results/tables/stage1_baselines.csv`, `results/logs/stage1_per_seed.csv`).
 - **Week 5 (Precomputation):** Completed full 5-seed precomputation across all 6 datasets (`results/runs/2026-12-16_week5_full_5seeds/`).
-- **Week 6 (RAFA Engine & Pilots):** Implemented `perturbation_sensitivity.py`, `reliability_score.py` (with source-only `tau_j` deadzones), `selective_feature_adaptation.py`, and `tests/test_week6_rafa_engine.py` (5/5 passing). Verified deadzone preservation and shift recovery on `adult_income` (seed 42: `2026-12-16_week6_pilot_deadzone_seed42/`) and completed the incremental 5-seed `tabfs_heart` check (`2026-12-16_week6_tabfs_heart_5seeds/`).
-- **Next (Weeks 7–9):** Scale incremental Week 6 evaluation across the remaining 5 datasets (`adult_income`, `bank_marketing`, `tabfs_credit`, `tabfs_electricity`, `tabfs_eyemovements`), followed by full ablations (`A1`–`A8`) and statistical significance tests.
+- **Week 6 (RAFA Engine & Full 5-Seed Evaluation):** Implemented `perturbation_sensitivity.py`, `reliability_score.py` (with source-only `tau_j` deadzones), `selective_feature_adaptation.py`, and `tests/test_week6_rafa_engine.py` (5/5 passing). Completed the full 6-dataset × 4-model × 5-seed (`42–46`) evaluation in `results/runs/2026-12-16_week6_full_6ds_5seeds/` (`14,400` per-seed rows, `2,880` summary rows, `0` NaNs/Infs) plus `week7_handoff_summary.csv`/`.json`:
+  - Clean preservation (`rafa_full`): `mean_gate` `0.9965–1.0000`, clean $\Delta F_1$ `-0.0012` overall (`FAR` `0.0125–0.1037` on large datasets, `0.1200–0.3273` on small-sample `tabfs_credit`/`tabfs_heart`).
+  - Severe `multi_feature` $\Delta F_1$ vs. unadapted (`rafa_full`): `+0.1117` across `TreeEnsemble` (vs. `+0.0188` for `A1_shift_only`) and `+0.0972` across `MLP` (strong gains on 5/6 datasets; `-0.1183` drop isolated to small-sample `tabfs_heart`).
+- **Next (Weeks 7–9):** Full ablation analysis (`A1`–`A8`), statistical significance testing, and final Stage 2/3 synthesis.
 
 ---
 
@@ -147,4 +149,5 @@ FeatureShiftResearch/
 | `45367cd` | 2026-12-15 | Stage 2 – Week 5 | Added `distribution_shift.py`, `feature_importance.py`, Week 5 tests, and dry-run artifacts |
 | `bfafbfe` | 2026-12-15 | Repo Organization | Moved implementation `.md` docs to `docs/` and added `README.md` |
 | `80d4218` | 2026-12-16 | Stage 2 – Week 5 Full & Week 6 Engine | Completed 5-seed Week 5 precompute, Week 6 RAFA engine with deadzones, pilot/full runners, and `tabfs_heart` 5-seed check |
-| *(current)* | 2026-12-16 | Documentation & Hygiene | Updated `README.md` with full RAFA math, anti-leakage rules, reproducibility workflow, and `.gitignore` secret exclusions |
+| `279d42c` | 2026-12-16 | Documentation & Hygiene | Updated `README.md` with RAFA math (`math` blocks), anti-leakage rules, reproducibility workflow, and `.gitignore` secret exclusions |
+| *(current)* | 2026-12-19 | Stage 2 – Week 6 Full (6 Datasets × 5 Seeds) | Merged all 6 datasets × 5 seeds into `2026-12-16_week6_full_6ds_5seeds/` (`14,400` rows, `0` NaNs/Infs), ran cross-dataset `MLP` vs. tree & clean `FAR` audits, saved `week7_handoff_summary.{csv,json}`, and updated `README.md` |
